@@ -1,0 +1,39 @@
+{
+  "name": "spendcap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One small ad budget across your projects and ad networks, with a hard monthly cap and an approval-only MCP for Claude.",
+  "license": "MIT",
+  "author": "Wilcodes LLC",
+  "homepage": "https://github.com/Wilybrave/spendcap#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wilybrave/spendcap.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3310",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3310",
+    "mcp": "tsx mcp/server.mts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/test.mts && tsx scripts/test-connectors.mts",
+    "pull": "tsx scripts/pull.mts",
+    "google-auth": "tsx scripts/google-auth.mts",
+    "demo": "tsx scripts/demo-seed.mts && SPENDCAP_DB=data/demo.db SPENDCAP_DIST=.next-demo next dev -H 127.0.0.1 -p 3311"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
